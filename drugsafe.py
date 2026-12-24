@@ -29,10 +29,8 @@ def search_labels(labels, keyword):
             matches.append(label['name'])
     return matches
 
-list_drugs(labels)
 
 drug = find_drug(labels, "warfarin")
-print(drug["warnings"])
 assert drug["purpose"] == "anticoagulant"
 
 missing = find_drug(labels, "aspirin")
@@ -47,3 +45,39 @@ assert bleeding == ['Ibuprofen', 'Warfarin']
 headache = search_labels(labels, 'headache')
 assert headache == []
 print("All tests passed")
+
+#Now user interface
+
+while True:
+    print()
+    print("1. List all drugs")
+    print("2. Look up a drug")
+    print("3. Search warnings")
+    print("4. Quit")
+    choice = input("Choose 1-4: ")
+
+    if choice == "1":
+        list_drugs(labels)
+
+    elif choice == "2":
+        name = input("Drug name: ")
+        drug = find_drug(labels, name)
+        if drug is None:
+            print("Drug not found")
+        else:
+            print(drug["warnings"])
+
+    elif choice == "3":
+        word = input("Search warnings for: ")
+        results = search_labels(labels, word)
+        if results:
+            print("Drugs mentioning that word:", results)
+        else:
+            print("No drugs mention that word")
+
+    elif choice == "4":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Please choose 1-4")
